@@ -1,0 +1,78 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+    --sl-primary: #0d6efd;
+    --sl-sky: #0ea5e9;
+    --sl-soft-blue: #eaf4ff;
+    --sl-bg: #f4f8fc;
+}
+
+body {
+    background-color: var(--sl-bg);
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.sl-navbar {
+    background: linear-gradient(135deg, #0d6efd 0%, #0284c7 100%);
+    box-shadow: 0 2px 12px rgba(13, 110, 253, 0.16);
+}
+
+.sl-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 500;
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.85rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sl-navbar .nav-link:hover,
+.sl-navbar .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.sl-card {
+    border: 1px solid #e2ecf7;
+    border-radius: 1rem;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    background-color: #ffffff;
+}
+
+.sl-hero {
+    background: linear-gradient(135deg, #e0f2fe 0%, #ffffff 65%, #dbeafe 100%);
+    border: 1px solid #cfe4fa;
+    border-radius: 1.25rem;
+}
+
+.sl-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+.table > thead th {
+    background-color: #f8fbff;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom-color: #e2ecf7;
+}
+
+.sl-footer {
+    background-color: #ffffff;
+    border-top: 1px solid #e2ecf7;
+}
