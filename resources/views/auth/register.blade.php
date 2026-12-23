@@ -97,28 +97,48 @@
                     <div class="row g-3 mb-4">
                         <div class="col-md-6">
                             <label for="password" class="form-label fw-semibold">Kata Sandi</label>
-                            <input
-                                type="password"
-                                id="password"
-                                name="password"
-                                class="form-control @error('password') is-invalid @enderror"
-                                placeholder="Minimal 6 karakter"
-                                required
-                            >
-                            @error('password')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            <div class="input-group">
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="form-control @error('password') is-invalid @enderror"
+                                    placeholder="Minimal 6 karakter"
+                                    required
+                                >
+                                <button
+                                    class="btn btn-outline-secondary"
+                                    type="button"
+                                    onclick="togglePassword('password', this)"
+                                    aria-label="Tampilkan atau sembunyikan kata sandi"
+                                >
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                @error('password')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
                         </div>
                         <div class="col-md-6">
                             <label for="password_confirmation" class="form-label fw-semibold">Konfirmasi Kata Sandi</label>
-                            <input
-                                type="password"
-                                id="password_confirmation"
-                                name="password_confirmation"
-                                class="form-control"
-                                placeholder="Ulangi kata sandi"
-                                required
-                            >
+                            <div class="input-group">
+                                <input
+                                    type="password"
+                                    id="password_confirmation"
+                                    name="password_confirmation"
+                                    class="form-control"
+                                    placeholder="Ulangi kata sandi"
+                                    required
+                                >
+                                <button
+                                    class="btn btn-outline-secondary"
+                                    type="button"
+                                    onclick="togglePassword('password_confirmation', this)"
+                                    aria-label="Tampilkan atau sembunyikan konfirmasi kata sandi"
+                                >
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
@@ -136,4 +156,18 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+    </script>
 @endsection

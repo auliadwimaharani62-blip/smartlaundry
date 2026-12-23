@@ -59,17 +59,28 @@
                                 placeholder="Masukkan kata sandi"
                                 required
                             >
+                            <button
+                                class="btn btn-outline-secondary"
+                                type="button"
+                                onclick="togglePassword('password', this)"
+                                aria-label="Tampilkan atau sembunyikan kata sandi"
+                            >
+                                <i class="bi bi-eye"></i>
+                            </button>
                         </div>
                         @error('password')
                             <div class="text-danger small mt-1">{{ $message }}</div>
                         @enderror
                     </div>
 
-                    <div class="form-check mb-4">
-                        <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-                        <label class="form-check-label small text-muted" for="remember">
-                            Ingat saya di perangkat ini
-                        </label>
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check mb-0">
+                            <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
+                            <label class="form-check-label small text-muted" for="remember">
+                                Ingat saya di perangkat ini
+                            </label>
+                        </div>
+                        <a href="{{ route('password.help') }}" class="small text-decoration-none">Lupa kata sandi?</a>
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold" data-loading-text="Memproses...">
@@ -88,4 +99,18 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+    </script>
 @endsection

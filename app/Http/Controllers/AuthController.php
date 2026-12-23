@@ -101,6 +101,50 @@ class AuthController extends Controller
     }
 
     /**
+     * Tampilkan halaman lupa kata sandi.
+     */
+    public function showForgotForm(): View
+    {
+        return view('auth.forgot-info');
+    }
+
+    /**
+     * Proses reset kata sandi langsung via Email dan Nomor HP terdaftar.
+     */
+    public function resetPasswordDirect(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'email' => ['required', 'email'],
+            'phone' => ['required', 'string'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
+        ], [
+            'email.required' => 'Alamat email wajib diisi.',
+            'email.email' => 'Format alamat email tidak valid.',
+            'phone.required' => 'Nomor HP / WhatsApp wajib diisi.',
+            'password.required' => 'Kata sandi baru wajib diisi.',
+            'password.min' => 'Kata sandi minimal 6 karakter.',
+            'password.confirmed' => 'Konfirmasi kata sandi baru tidak cocok.',
+        ]);
+
+        $user = User::where('email', $validated['email'])
+            ->where('phone', $validated['phone'])
+            ->first();
+
+        if (! $user) {
+            return back()
+                ->withErrors(['email' => 'Email atau Nomor HP/WhatsApp tidak cocok dengan akun terdaftar.'])
+                ->onlyInput('email', 'phone');
+        }
+
+        $user->password = Hash::make($validated['password']);
+        $user->save();
+
+        return redirect()
+            ->route('login')
+            ->with('success', 'Kata sandi berhasil diubah! Silakan masuk dengan kata sandi baru.');
+    }
+
+    /**
      * Keluar dari sesi pengguna.
      */
     public function logout(Request $request): RedirectResponse
